@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MORVIA — logística inteligente e sustentável.">
+  <title>MORVIA — Visão geral</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+<script>
+  // MORVIA: acesso ao sistema exige autenticação.
+  if (localStorage.getItem("morviaAuth") !== "true") {
+    window.location.replace("index.html");
+  }
+</script>
+</head>
+<body class="app-body">
+
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="MORVIA">
+    <img src="assets/logo.svg" alt="">
+    <div><strong>MORVIA</strong><small>smart logistics</small></div>
+  </a>
+
+  <div class="nav-label">CENTRO DE COMANDO</div>
+  <nav class="main-nav">
+    <a href="dashboard.html" data-page="dashboard"><span class="nav-index">01</span><span>Visão geral</span><b>↗</b></a>
+    <a href="rastreamento.html" data-page="rastreamento"><span class="nav-index">02</span><span>Rastreamento</span><b>↗</b></a>
+    <a href="frota.html" data-page="frota"><span class="nav-index">03</span><span>Frota</span><b>↗</b></a>
+    <a href="impacto.html" data-page="impacto"><span class="nav-index">04</span><span>Impacto</span><b>↗</b></a>
+    <a href="documentacao.html" data-page="documentacao"><span class="nav-index">05</span><span>Documentação</span><b>↗</b></a>
+  </nav>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="esg-card">
+    <div><span class="pulse"></span> SCORE MORVIA</div>
+    <strong>A+</strong>
+    <div class="mini-progress"><i style="width:92%"></i></div>
+    <small>92 / 100 pontos</small>
+  </div>
+
+  <button class="sidebar-config" onclick="toast('Configurações em modo demonstração.')">⚙ Configurações</button>
+  <button class="user-card" onclick="logout()">
+    <span class="avatar">MM</span>
+    <span><strong>Miguel Moreno</strong><small>Administradora • sair</small></span>
+    <b>↗</b>
+  </button>
+</aside>
+
+<main class="app-main">
+
+<header class="topbar">
+  <div class="page-title">
+    <span class="mobile-menu" onclick="toggleSidebar()">☰</span>
+    <div>
+      <span class="eyebrow" id="sectionKicker">MORVIA PLATFORM</span>
+      <h1 id="pageTitle">Visão geral</h1>
+      <small>sexta-feira, 14 de agosto de 2026</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="round-button" onclick="toggleCommand()" aria-label="Comandos">⌘</button>
+    <button class="round-button" onclick="toast('Nenhuma notificação nova.')">◌</button>
+    <button class="action action-orange" onclick="window.print()">Exportar PDF <span>↓</span></button>
+  </div>
+</header>
+
+<section class="content">
+
+<div class="hero-grid">
+  <article class="hero-card">
+    <div class="hero-top"><span class="eyebrow">PLATAFORMA ATIVA</span><span class="signal">● ONLINE</span></div>
+    <h2>Logística<br><em>que pensa verde.</em></h2>
+    <p>847 entregas processadas hoje • 88% da frota em operação sustentável.</p>
+    <div class="hero-bottom"><span><i class="pulse"></i> sistema operacional</span><div class="truck-art"><span></span><i></i></div></div>
+  </article>
+
+  <div class="metric-stack">
+    <article class="metric-card"><span>ENTREGAS HOJE</span><strong>847</strong><small>meta diária: 900</small><b class="metric-icon">↗</b></article>
+    <article class="metric-card"><span>CO₂ ECONOMIZADO</span><strong class="green">2.4t</strong><small>+8% vs. mês anterior</small><b class="metric-icon green-bg">⌁</b></article>
+    <article class="metric-card"><span>FROTA ATIVA</span><strong class="blue">142</strong><small>de 160 veículos</small><b class="metric-icon blue-bg">▣</b></article>
+    <article class="metric-card"><span>VEÍCULOS VERDES</span><strong class="yellow">88%</strong><small>+3% vs. mês anterior</small><b class="metric-icon yellow-bg">ϟ</b></article>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <article class="panel chart-panel wide">
+    <div class="panel-head"><div><span class="eyebrow">CO₂ ECONOMIZADO VS EMITIDO</span><h3>Curva de eficiência • 2026</h3></div><span class="tag">toneladas / mês</span></div>
+    <div class="line-chart">
+      <div class="y-axis"><span>120</span><span>90</span><span>60</span><span>30</span><span>0</span></div>
+      <svg viewBox="0 0 800 240" preserveAspectRatio="none" aria-label="Gráfico de CO2">
+        <defs><linearGradient id="fillOrange" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7624" stop-opacity=".35"/><stop offset="1" stop-color="#ff7624" stop-opacity="0"/></linearGradient></defs>
+        <g class="grid-lines"><line x1="0" y1="20" x2="800" y2="20"/><line x1="0" y1="75" x2="800" y2="75"/><line x1="0" y1="130" x2="800" y2="130"/><line x1="0" y1="185" x2="800" y2="185"/><line x1="0" y1="230" x2="800" y2="230"/></g>
+        <path class="area orange-area" d="M0,185 C80,170 120,165 200,145 C275,125 315,145 390,150 C470,150 500,110 590,105 C660,100 715,75 800,35 L800,230 L0,230 Z"/>
+        <path class="line orange-line" d="M0,185 C80,170 120,165 200,145 C275,125 315,145 390,150 C470,150 500,110 590,105 C660,100 715,75 800,35"/>
+      </svg>
+      <div class="x-axis"><span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span><span>JUL</span><span>AGO</span></div>
+    </div>
+  </article>
+
+  <article class="panel donut-panel">
+    <div class="panel-head"><div><span class="eyebrow">MODAIS DE TRANSPORTE</span><h3>Mix operacional</h3></div></div>
+    <div class="donut-wrap"><div class="donut"><div><strong>142</strong><small>ativos</small></div></div></div>
+    <div class="legend">
+      <span><i class="dot green-dot"></i>Bicicleta elétrica <b>28%</b></span>
+      <span><i class="dot blue-dot"></i>Veículo elétrico <b>22%</b></span>
+      <span><i class="dot purple-dot"></i>Veículo híbrido <b>20%</b></span>
+      <span><i class="dot orange-dot"></i>GNV / Biogás <b>18%</b></span>
+      <span><i class="dot gray-dot"></i>Convencional <b>12%</b></span>
+    </div>
+  </article>
+
+  <article class="panel deliveries">
+    <div class="panel-head"><div><span class="eyebrow">ENTREGAS RECENTES</span><h3>Movimentações em tempo real</h3></div><a href="rastreamento.html" class="text-link">Ver todas ↗</a></div>
+    <div class="delivery-list">
+      <div class="delivery"><span class="vehicle orange-vehicle">▰</span><div><strong>São Paulo, SP → Campinas, SP</strong><small>Carlos Mendes • Bicicleta Elétrica</small></div><span class="status transit">↗ Em trânsito</span><small>0.2 kg CO₂</small></div>
+      <div class="delivery"><span class="vehicle green-vehicle">▰</span><div><strong>Rio de Janeiro, RJ → Niterói, RJ</strong><small>Ana Ferreira • Veículo GNV</small></div><span class="status delivered">✓ Entregue</span><small>0.8 kg CO₂</small></div>
+      <div class="delivery"><span class="vehicle orange-vehicle">▰</span><div><strong>Curitiba, PR → Londrina, PR</strong><small>Pedro Costa • Caminhão Elétrico</small></div><span class="status pending">◷ Pendente</span><small>1.2 kg CO₂</small></div>
+      <div class="delivery"><span class="vehicle orange-vehicle">▰</span><div><strong>Belo Horizonte, MG → Uberlândia, MG</strong><small>Maria Silva • Veículo Híbrido</small></div><span class="status transit">↗ Em trânsito</span><small>0.5 kg CO₂</small></div>
+      <div class="delivery"><span class="vehicle green-vehicle">▰</span><div><strong>Porto Alegre, RS → Caxias do Sul, RS</strong><small>João Santos • Caminhão Biogás</small></div><span class="status delivered">✓ Entregue</span><small>0.3 kg CO₂</small></div>
+    </div>
+  </article>
+</div>
+
+</section>
+</main>
+<div id="commandPanel" class="command-panel">
+  <strong>Comandos rápidos</strong>
+  <button onclick="location.href='rastreamento.html'">Rastrear entrega <span>02</span></button>
+  <button onclick="location.href='frota.html'">Abrir frota <span>03</span></button>
+  <button onclick="window.print()">Gerar relatório <span>PDF</span></button>
+</div>
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

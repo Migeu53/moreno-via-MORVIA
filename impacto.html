@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MORVIA — logística inteligente e sustentável.">
+  <title>MORVIA — Impacto ambiental</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+<script>
+  // MORVIA: acesso ao sistema exige autenticação.
+  if (localStorage.getItem("morviaAuth") !== "true") {
+    window.location.replace("index.html");
+  }
+</script>
+</head>
+<body class="app-body">
+
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="MORVIA">
+    <img src="assets/logo.svg" alt="">
+    <div><strong>MORVIA</strong><small>smart logistics</small></div>
+  </a>
+
+  <div class="nav-label">CENTRO DE COMANDO</div>
+  <nav class="main-nav">
+    <a href="dashboard.html" data-page="dashboard"><span class="nav-index">01</span><span>Visão geral</span><b>↗</b></a>
+    <a href="rastreamento.html" data-page="rastreamento"><span class="nav-index">02</span><span>Rastreamento</span><b>↗</b></a>
+    <a href="frota.html" data-page="frota"><span class="nav-index">03</span><span>Frota</span><b>↗</b></a>
+    <a href="impacto.html" data-page="impacto"><span class="nav-index">04</span><span>Impacto</span><b>↗</b></a>
+    <a href="documentacao.html" data-page="documentacao"><span class="nav-index">05</span><span>Documentação</span><b>↗</b></a>
+  </nav>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="esg-card">
+    <div><span class="pulse"></span> SCORE MORVIA</div>
+    <strong>A+</strong>
+    <div class="mini-progress"><i style="width:92%"></i></div>
+    <small>92 / 100 pontos</small>
+  </div>
+
+  <button class="sidebar-config" onclick="toast('Configurações em modo demonstração.')">⚙ Configurações</button>
+  <button class="user-card" onclick="logout()">
+    <span class="avatar">MM</span>
+    <span><strong>Miguel Moreno</strong><small>Administradora • sair</small></span>
+    <b>↗</b>
+  </button>
+</aside>
+
+<main class="app-main">
+
+<header class="topbar">
+  <div class="page-title">
+    <span class="mobile-menu" onclick="toggleSidebar()">☰</span>
+    <div>
+      <span class="eyebrow" id="sectionKicker">MORVIA PLATFORM</span>
+      <h1 id="pageTitle">Visão geral</h1>
+      <small>sexta-feira, 14 de agosto de 2026</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="round-button" onclick="toggleCommand()" aria-label="Comandos">⌘</button>
+    <button class="round-button" onclick="toast('Nenhuma notificação nova.')">◌</button>
+    <button class="action action-orange" onclick="window.print()">Exportar PDF <span>↓</span></button>
+  </div>
+</header>
+
+<section class="content">
+
+<div class="impact-hero">
+  <div><span class="eyebrow">SCORE MORVIA 2026</span><strong>A+</strong><p>Índice interno de excelência ambiental • atualizado em agosto/2026</p></div>
+  <div class="impact-kpis"><span><strong>28.4t</strong>CO₂ economizado</span><span><strong>1.420</strong>árvores equivalentes</span><span><strong>94%</strong>energia renovável</span></div>
+  <div class="leaf-mark">⌁</div>
+</div>
+<div class="impact-grid">
+  <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">ENTREGAS POR DIA</span><h3>Semana atual</h3></div></div><div class="bar-chart"><div class="bar" style="height:72%"><span>128</span><i>SEG</i></div><div class="bar" style="height:82%"><span>145</span><i>TER</i></div><div class="bar" style="height:91%"><span>161</span><i>QUA</i></div><div class="bar" style="height:70%"><span>124</span><i>QUI</i></div><div class="bar" style="height:98%"><span>173</span><i>SEX</i></div><div class="bar" style="height:58%"><span>103</span><i>SÁB</i></div><div class="bar" style="height:44%"><span>78</span><i>DOM</i></div></div></article>
+  <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">REDUÇÃO DE EMISSÕES</span><h3>Curva 2026</h3></div></div><div class="line-chart compact"><div class="y-axis"><span>120</span><span>90</span><span>60</span><span>30</span><span>0</span></div><svg viewBox="0 0 600 210" preserveAspectRatio="none"><defs><linearGradient id="fillGreen" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#39df7c" stop-opacity=".3"/><stop offset="1" stop-color="#39df7c" stop-opacity="0"/></linearGradient></defs><g class="grid-lines"><line x1="0" y1="20" x2="600" y2="20"/><line x1="0" y1="68" x2="600" y2="68"/><line x1="0" y1="116" x2="600" y2="116"/><line x1="0" y1="164" x2="600" y2="164"/><line x1="0" y1="205" x2="600" y2="205"/></g><path class="area green-area" d="M0,165 C65,150 105,130 160,120 C220,105 250,135 300,125 C360,115 390,85 450,78 C510,68 550,48 600,20 L600,205 L0,205 Z"/><path class="line green-line" d="M0,165 C65,150 105,130 160,120 C220,105 250,135 300,125 C360,115 390,85 450,78 C510,68 550,48 600,20"/></svg><div class="x-axis"><span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span><span>JUL</span><span>AGO</span></div></div></article>
+</div>
+<div class="impact-cards"><article><span>01</span><strong>Roteirização verde</strong><p>Rotas com menor distância e menor emissão são priorizadas automaticamente.</p></article><article><span>02</span><strong>Energia limpa</strong><p>94% da matriz energética operacional vem de fontes renováveis.</p></article><article><span>03</span><strong>Compensação</strong><p>Emissões evitadas convertidas em indicadores de árvores equivalentes.</p></article></div>
+
+</section>
+</main>
+<div id="commandPanel" class="command-panel">
+  <strong>Comandos rápidos</strong>
+  <button onclick="location.href='rastreamento.html'">Rastrear entrega <span>02</span></button>
+  <button onclick="location.href='frota.html'">Abrir frota <span>03</span></button>
+  <button onclick="window.print()">Gerar relatório <span>PDF</span></button>
+</div>
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

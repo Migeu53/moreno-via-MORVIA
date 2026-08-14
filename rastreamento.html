@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MORVIA — logística inteligente e sustentável.">
+  <title>MORVIA — Rastreamento</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+<script>
+  // MORVIA: acesso ao sistema exige autenticação.
+  if (localStorage.getItem("morviaAuth") !== "true") {
+    window.location.replace("index.html");
+  }
+</script>
+</head>
+<body class="app-body">
+
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="MORVIA">
+    <img src="assets/logo.svg" alt="">
+    <div><strong>MORVIA</strong><small>smart logistics</small></div>
+  </a>
+
+  <div class="nav-label">CENTRO DE COMANDO</div>
+  <nav class="main-nav">
+    <a href="dashboard.html" data-page="dashboard"><span class="nav-index">01</span><span>Visão geral</span><b>↗</b></a>
+    <a href="rastreamento.html" data-page="rastreamento"><span class="nav-index">02</span><span>Rastreamento</span><b>↗</b></a>
+    <a href="frota.html" data-page="frota"><span class="nav-index">03</span><span>Frota</span><b>↗</b></a>
+    <a href="impacto.html" data-page="impacto"><span class="nav-index">04</span><span>Impacto</span><b>↗</b></a>
+    <a href="documentacao.html" data-page="documentacao"><span class="nav-index">05</span><span>Documentação</span><b>↗</b></a>
+  </nav>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="esg-card">
+    <div><span class="pulse"></span> SCORE MORVIA</div>
+    <strong>A+</strong>
+    <div class="mini-progress"><i style="width:92%"></i></div>
+    <small>92 / 100 pontos</small>
+  </div>
+
+  <button class="sidebar-config" onclick="toast('Configurações em modo demonstração.')">⚙ Configurações</button>
+  <button class="user-card" onclick="logout()">
+    <span class="avatar">MM</span>
+    <span><strong>Miguel Moreno</strong><small>Administradora • sair</small></span>
+    <b>↗</b>
+  </button>
+</aside>
+
+<main class="app-main">
+
+<header class="topbar">
+  <div class="page-title">
+    <span class="mobile-menu" onclick="toggleSidebar()">☰</span>
+    <div>
+      <span class="eyebrow" id="sectionKicker">MORVIA PLATFORM</span>
+      <h1 id="pageTitle">Visão geral</h1>
+      <small>sexta-feira, 14 de agosto de 2026</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="round-button" onclick="toggleCommand()" aria-label="Comandos">⌘</button>
+    <button class="round-button" onclick="toast('Nenhuma notificação nova.')">◌</button>
+    <button class="action action-orange" onclick="window.print()">Exportar PDF <span>↓</span></button>
+  </div>
+</header>
+
+<section class="content">
+
+<div class="page-intro">
+  <div><span class="eyebrow">CENTRO DE RASTREIO</span><h2>Onde estão as entregas?</h2><p>Filtre a operação e acompanhe cada rota sem sair da tela.</p></div>
+  <div class="route-search"><input id="routeSearch" placeholder="Buscar rota, código ou motorista..."><span>⌕</span></div>
+</div>
+<div class="filter-rail">
+  <button class="filter active" data-filter="all">Todas <b>06</b></button>
+  <button class="filter" data-filter="transit">Em trânsito <b>02</b></button>
+  <button class="filter" data-filter="pending">Pendente <b>01</b></button>
+  <button class="filter" data-filter="delivered">Entregues <b>02</b></button>
+  <button class="filter" data-filter="late">Atrasada <b>01</b></button>
+</div>
+<div class="tracking-list" id="trackingList">
+  <article class="route-card" data-status="transit" data-search="ENT-2847 São Paulo Campinas Carlos Mendes bicicleta">
+    <div class="route-number">ENT-2847</div><span class="status transit">↗ Em trânsito</span><div class="route-main"><span class="route-vehicle orange-vehicle">▰</span><div><h3>São Paulo, SP <b>→</b> Campinas, SP</h3><p>Carlos Mendes • Bicicleta Elétrica</p></div></div><div class="eta"><small>ETA</small><strong>14:30</strong></div><button class="route-open" onclick="openRoute('ENT-2847','São Paulo, SP','Campinas, SP','Carlos Mendes','14:30','Em trânsito')">+</button>
+  </article>
+  <article class="route-card" data-status="delivered" data-search="ENT-2846 Rio Janeiro Niterói Ana Ferreira GNV">
+    <div class="route-number">ENT-2846</div><span class="status delivered">✓ Entregue</span><div class="route-main"><span class="route-vehicle green-vehicle">▰</span><div><h3>Rio de Janeiro, RJ <b>→</b> Niterói, RJ</h3><p>Ana Ferreira • Veículo GNV</p></div></div><div class="eta"><small>ETA</small><strong>12:15</strong></div><button class="route-open" onclick="openRoute('ENT-2846','Rio de Janeiro, RJ','Niterói, RJ','Ana Ferreira','12:15','Entregue')">+</button>
+  </article>
+  <article class="route-card" data-status="pending" data-search="ENT-2845 Curitiba Londrina Pedro Costa elétrico">
+    <div class="route-number">ENT-2845</div><span class="status pending">◷ Pendente</span><div class="route-main"><span class="route-vehicle orange-vehicle">▰</span><div><h3>Curitiba, PR <b>→</b> Londrina, PR</h3><p>Pedro Costa • Caminhão Elétrico</p></div></div><div class="eta"><small>ETA</small><strong>17:00</strong></div><button class="route-open" onclick="openRoute('ENT-2845','Curitiba, PR','Londrina, PR','Pedro Costa','17:00','Pendente')">+</button>
+  </article>
+  <article class="route-card" data-status="transit" data-search="ENT-2844 Belo Horizonte Uberlândia Maria Silva híbrido">
+    <div class="route-number">ENT-2844</div><span class="status transit">↗ Em trânsito</span><div class="route-main"><span class="route-vehicle orange-vehicle">▰</span><div><h3>Belo Horizonte, MG <b>→</b> Uberlândia, MG</h3><p>Maria Silva • Veículo Híbrido</p></div></div><div class="eta"><small>ETA</small><strong>15:45</strong></div><button class="route-open" onclick="openRoute('ENT-2844','Belo Horizonte, MG','Uberlândia, MG','Maria Silva','15:45','Em trânsito')">+</button>
+  </article>
+  <article class="route-card" data-status="delivered" data-search="ENT-2843 Porto Alegre Caxias João Santos biogás">
+    <div class="route-number">ENT-2843</div><span class="status delivered">✓ Entregue</span><div class="route-main"><span class="route-vehicle green-vehicle">▰</span><div><h3>Porto Alegre, RS <b>→</b> Caxias do Sul, RS</h3><p>João Santos • Caminhão Biogás</p></div></div><div class="eta"><small>ETA</small><strong>11:00</strong></div><button class="route-open" onclick="openRoute('ENT-2843','Porto Alegre, RS','Caxias do Sul, RS','João Santos','11:00','Entregue')">+</button>
+  </article>
+  <article class="route-card" data-status="late" data-search="ENT-2842 Fortaleza Mossoró Lúcia Oliveira elétrico atrasada">
+    <div class="route-number">ENT-2842</div><span class="status late">△ Atrasada</span><div class="route-main"><span class="route-vehicle red-vehicle">▰</span><div><h3>Fortaleza, CE <b>→</b> Mossoró, RN</h3><p>Lúcia Oliveira • Van Elétrica</p></div></div><div class="eta"><small>ETA</small><strong>13:20</strong></div><button class="route-open" onclick="openRoute('ENT-2842','Fortaleza, CE','Mossoró, RN','Lúcia Oliveira','13:20','Atrasada')">+</button>
+  </article>
+</div>
+<div id="routeModal" class="modal"><div class="modal-card"><button class="modal-close" onclick="closeRoute()">×</button><span class="eyebrow">DETALHES DA ENTREGA</span><h2 id="modalRoute">ENT-2847</h2><div class="modal-route"><strong id="modalFrom">São Paulo</strong><span>→</span><strong id="modalTo">Campinas</strong></div><div class="modal-grid"><div><small>MOTORISTA</small><strong id="modalDriver">Carlos Mendes</strong></div><div><small>STATUS</small><strong id="modalStatus">Em trânsito</strong></div><div><small>CHEGADA</small><strong id="modalEta">14:30</strong></div><div><small>CO₂ ESTIMADO</small><strong>0.2 kg</strong></div></div><div class="route-line"><i></i><span>Origem</span><span>Em rota</span><span>Destino</span></div></div></div>
+
+</section>
+</main>
+<div id="commandPanel" class="command-panel">
+  <strong>Comandos rápidos</strong>
+  <button onclick="location.href='rastreamento.html'">Rastrear entrega <span>02</span></button>
+  <button onclick="location.href='frota.html'">Abrir frota <span>03</span></button>
+  <button onclick="window.print()">Gerar relatório <span>PDF</span></button>
+</div>
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

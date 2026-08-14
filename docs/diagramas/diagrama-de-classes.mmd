@@ -1,0 +1,56 @@
+```mermaid
+classDiagram
+    class Usuario {
+      +UUID id
+      +String nome
+      +String email
+      +String perfil
+      +autenticar()
+    }
+
+    class Entrega {
+      +UUID id
+      +String origem
+      +String destino
+      +String status
+      +DateTime eta
+      +atualizarStatus()
+    }
+
+    class Veiculo {
+      +UUID id
+      +String placa
+      +String tipo
+      +String status
+      +Float bateria
+      +atualizarTelemetria()
+    }
+
+    class Motorista {
+      +UUID id
+      +String nome
+      +String categoria
+    }
+
+    class PosicaoGPS {
+      +UUID id
+      +Float latitude
+      +Float longitude
+      +Float velocidade
+      +DateTime dataHora
+    }
+
+    class IndicadorAmbiental {
+      +UUID id
+      +Float co2Economizado
+      +Float energiaRenovavel
+      +Float arvoresEquivalentes
+      +calcular()
+    }
+
+    Usuario "1" --> "*" Entrega : acompanha
+    Motorista "1" --> "*" Entrega : conduz
+    Veiculo "1" --> "*" Entrega : realiza
+    Veiculo "1" --> "*" PosicaoGPS : envia
+    Entrega "*" --> "1" Veiculo : utiliza
+    IndicadorAmbiental "*" --> "*" Entrega : consolida

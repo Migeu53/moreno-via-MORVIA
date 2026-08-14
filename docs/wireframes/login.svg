@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#f5f7f8"/>
+  <text x="60" y="65" font-family="Arial" font-size="28" font-weight="700" fill="#1d2b35">Tela de Login</text>
+  <text x="60" y="95" font-family="Arial" font-size="14" fill="#75838c">Wireframe de baixa fidelidade — MORVIA</text>
+  
+  <rect x="340" y="145" width="520" height="500" rx="20" fill="#ffffff" stroke="#cbd5d9" stroke-width="2"/>
+  <circle cx="600" cy="205" r="34" fill="#dcefe9"/>
+  <text x="600" y="215" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#16776a">M</text>
+  <text x="600" y="275" text-anchor="middle" font-family="Arial" font-size="30" font-weight="700" fill="#1d2b35">Entrar na MORVIA</text>
+  <text x="600" y="305" text-anchor="middle" font-family="Arial" font-size="14" fill="#75838c">Acesse seu centro de logística</text>
+  <rect x="420" y="350" width="360" height="54" rx="10" fill="#f7f9fa" stroke="#cbd5d9"/>
+  <text x="440" y="383" font-family="Arial" font-size="14" fill="#75838c">E-mail</text>
+  <rect x="420" y="425" width="360" height="54" rx="10" fill="#f7f9fa" stroke="#cbd5d9"/>
+  <text x="440" y="458" font-family="Arial" font-size="14" fill="#75838c">Senha</text>
+  <rect x="420" y="510" width="360" height="54" rx="27" fill="#16776a"/>
+  <text x="600" y="544" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#ffffff">ENTRAR →</text>
+
+</svg>

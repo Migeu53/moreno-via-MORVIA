@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MORVIA — logística inteligente e sustentável.">
+  <title>MORVIA — Gestão da frota</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+<script>
+  // MORVIA: acesso ao sistema exige autenticação.
+  if (localStorage.getItem("morviaAuth") !== "true") {
+    window.location.replace("index.html");
+  }
+</script>
+</head>
+<body class="app-body">
+
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="MORVIA">
+    <img src="assets/logo.svg" alt="">
+    <div><strong>MORVIA</strong><small>smart logistics</small></div>
+  </a>
+
+  <div class="nav-label">CENTRO DE COMANDO</div>
+  <nav class="main-nav">
+    <a href="dashboard.html" data-page="dashboard"><span class="nav-index">01</span><span>Visão geral</span><b>↗</b></a>
+    <a href="rastreamento.html" data-page="rastreamento"><span class="nav-index">02</span><span>Rastreamento</span><b>↗</b></a>
+    <a href="frota.html" data-page="frota"><span class="nav-index">03</span><span>Frota</span><b>↗</b></a>
+    <a href="impacto.html" data-page="impacto"><span class="nav-index">04</span><span>Impacto</span><b>↗</b></a>
+    <a href="documentacao.html" data-page="documentacao"><span class="nav-index">05</span><span>Documentação</span><b>↗</b></a>
+  </nav>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="esg-card">
+    <div><span class="pulse"></span> SCORE MORVIA</div>
+    <strong>A+</strong>
+    <div class="mini-progress"><i style="width:92%"></i></div>
+    <small>92 / 100 pontos</small>
+  </div>
+
+  <button class="sidebar-config" onclick="toast('Configurações em modo demonstração.')">⚙ Configurações</button>
+  <button class="user-card" onclick="logout()">
+    <span class="avatar">MM</span>
+    <span><strong>Miguel Moreno</strong><small>Administradora • sair</small></span>
+    <b>↗</b>
+  </button>
+</aside>
+
+<main class="app-main">
+
+<header class="topbar">
+  <div class="page-title">
+    <span class="mobile-menu" onclick="toggleSidebar()">☰</span>
+    <div>
+      <span class="eyebrow" id="sectionKicker">MORVIA PLATFORM</span>
+      <h1 id="pageTitle">Visão geral</h1>
+      <small>sexta-feira, 14 de agosto de 2026</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="round-button" onclick="toggleCommand()" aria-label="Comandos">⌘</button>
+    <button class="round-button" onclick="toast('Nenhuma notificação nova.')">◌</button>
+    <button class="action action-orange" onclick="window.print()">Exportar PDF <span>↓</span></button>
+  </div>
+</header>
+
+<section class="content">
+
+<div class="page-intro">
+  <div><span class="eyebrow">ATIVOS OPERACIONAIS</span><h2>Frota em movimento.</h2><p>Energia, localização e disponibilidade de cada veículo.</p></div>
+  <button class="action action-primary" onclick="toast('Cadastro de veículo disponível na versão completa.')">+ Novo veículo</button>
+</div>
+<div class="summary-row">
+  <div class="summary-card"><span>FROTA TOTAL</span><strong>06 <small>veículos</small></strong></div>
+  <div class="summary-card"><span>ATIVOS AGORA</span><strong class="green">04 <small>veículos</small></strong></div>
+  <div class="summary-card"><span>EM MANUTENÇÃO</span><strong class="yellow">01 <small>veículo</small></strong></div>
+</div>
+<div class="fleet-grid">
+  <article class="vehicle-card featured"><div class="vehicle-image truck-big"><span class="vehicle-type">CAMINHÃO</span><svg class="vehicle-svg truck-svg" viewBox="0 0 220 90" role="img" aria-label="Caminhão elétrico MORVIA">
+      <rect x="18" y="25" width="125" height="43" rx="7" fill="currentColor" opacity=".95"/>
+      <path d="M143 40h35l20 17v11h-55z" fill="currentColor"/>
+      <rect x="154" y="44" width="26" height="15" rx="3" fill="#ffffff" opacity=".72"/>
+      <circle cx="55" cy="72" r="13" fill="#243746"/><circle cx="55" cy="72" r="6" fill="#d9e3e8"/>
+      <circle cx="168" cy="72" r="13" fill="#243746"/><circle cx="168" cy="72" r="6" fill="#d9e3e8"/>
+      <path d="M35 43h45" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <circle cx="112" cy="47" r="8" fill="#ffffff" opacity=".8"/>
+    </svg><small>LOGÍSTICA VERDE</small></div><span class="fleet-status active">Ativo</span><div class="vehicle-body"><small>VEI-001</small><h3>BYD T5 EV</h3><p>⚡ Caminhão Elétrico</p><div class="driver-chip"><span class="driver-avatar">CM</span><span><small>RESPONSÁVEL</small><b>Carlos Mendes</b></span></div><p>⌾ São Paulo, SP</p><div class="battery"><span>Bateria <b>78%</b></span><i><em style="width:78%"></em></i></div></div></article>
+  <article class="vehicle-card"><div class="vehicle-image bike"><span class="vehicle-type">CARGA URBANA</span><svg class="vehicle-svg bike-svg" viewBox="0 0 220 90" role="img" aria-label="Bicicleta elétrica de carga">
+      <circle cx="55" cy="65" r="19" fill="none" stroke="currentColor" stroke-width="6"/>
+      <circle cx="160" cy="65" r="19" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path d="M55 65 82 39h35l43 26M82 39l-27 26M82 39l17 26h-44M117 39l18-16" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="76" y="23" width="44" height="22" rx="5" fill="currentColor" opacity=".9"/>
+      <path d="M127 20h24" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </svg></div><span class="fleet-status active">Ativo</span><div class="vehicle-body"><small>VEI-002</small><h3>Cargo-E-Bike Pro</h3><p>⚡ Bicicleta Elétrica</p><div class="driver-chip"><span class="driver-avatar">AF</span><span><small>RESPONSÁVEL</small><b>Ana Ferreira</b></span></div><p>⌾ Rio de Janeiro, RJ</p><div class="battery"><span>Bateria <b>92%</b></span><i><em style="width:92%"></em></i></div></div></article>
+  <article class="vehicle-card"><div class="vehicle-image van"><span class="vehicle-type">VAN ELÉTRICA</span><svg class="vehicle-svg van-svg" viewBox="0 0 220 90" role="img" aria-label="Van elétrica">
+      <path d="M27 29q0-10 10-10h108q12 0 18 11l18 27v13H27z" fill="currentColor" opacity=".95"/>
+      <rect x="42" y="27" width="50" height="23" rx="4" fill="#ffffff" opacity=".7"/>
+      <rect x="98" y="27" width="45" height="23" rx="4" fill="#ffffff" opacity=".55"/>
+      <circle cx="61" cy="70" r="13" fill="#243746"/><circle cx="61" cy="70" r="6" fill="#d9e3e8"/>
+      <circle cx="163" cy="70" r="13" fill="#243746"/><circle cx="163" cy="70" r="6" fill="#d9e3e8"/>
+    </svg></div><span class="fleet-status maintenance">Manutenção</span><div class="vehicle-body"><small>VEI-003</small><h3>VW e-Delivery</h3><p>⚡ Van Elétrica</p><div class="driver-chip"><span class="driver-avatar">PC</span><span><small>RESPONSÁVEL</small><b>Pedro Costa</b></span></div><p>⌾ Curitiba, PR</p><div class="battery"><span>Bateria <b>45%</b></span><i><em class="warning" style="width:45%"></em></i></div></div></article>
+  <article class="vehicle-card"><div class="vehicle-image van"><span class="vehicle-type">VAN ELÉTRICA</span><svg class="vehicle-svg van-svg" viewBox="0 0 220 90" role="img" aria-label="Van elétrica">
+      <path d="M27 29q0-10 10-10h108q12 0 18 11l18 27v13H27z" fill="currentColor" opacity=".95"/>
+      <rect x="42" y="27" width="50" height="23" rx="4" fill="#ffffff" opacity=".7"/>
+      <rect x="98" y="27" width="45" height="23" rx="4" fill="#ffffff" opacity=".55"/>
+      <circle cx="61" cy="70" r="13" fill="#243746"/><circle cx="61" cy="70" r="6" fill="#d9e3e8"/>
+      <circle cx="163" cy="70" r="13" fill="#243746"/><circle cx="163" cy="70" r="6" fill="#d9e3e8"/>
+    </svg></div><span class="fleet-status active">Ativo</span><div class="vehicle-body"><small>VEI-004</small><h3>Toyota Prius 2024</h3><p>◌ Veículo Híbrido</p><div class="driver-chip"><span class="driver-avatar">MS</span><span><small>RESPONSÁVEL</small><b>Maria Silva</b></span></div><p>⌾ Belo Horizonte, MG</p><div class="battery"><span>Bateria <b>61%</b></span><i><em style="width:61%"></em></i></div></div></article>
+  <article class="vehicle-card featured"><div class="vehicle-image truck-big"><span class="vehicle-type">CAMINHÃO</span><svg class="vehicle-svg truck-svg" viewBox="0 0 220 90" role="img" aria-label="Caminhão elétrico MORVIA">
+      <rect x="18" y="25" width="125" height="43" rx="7" fill="currentColor" opacity=".95"/>
+      <path d="M143 40h35l20 17v11h-55z" fill="currentColor"/>
+      <rect x="154" y="44" width="26" height="15" rx="3" fill="#ffffff" opacity=".72"/>
+      <circle cx="55" cy="72" r="13" fill="#243746"/><circle cx="55" cy="72" r="6" fill="#d9e3e8"/>
+      <circle cx="168" cy="72" r="13" fill="#243746"/><circle cx="168" cy="72" r="6" fill="#d9e3e8"/>
+      <path d="M35 43h45" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <circle cx="112" cy="47" r="8" fill="#ffffff" opacity=".8"/>
+    </svg><small>LOGÍSTICA VERDE</small></div><span class="fleet-status active">Ativo</span><div class="vehicle-body"><small>VEI-005</small><h3>Scania GNV 440</h3><p>◉ Caminhão Biogás</p><div class="driver-chip"><span class="driver-avatar">JS</span><span><small>RESPONSÁVEL</small><b>João Santos</b></span></div><p>⌾ Porto Alegre, RS</p><div class="fuel"><span>Combustível <b>Biogás / GNV</b></span><i><em style="width:84%"></em></i></div></div></article>
+  <article class="vehicle-card"><div class="vehicle-image van"><span class="vehicle-type">VAN ELÉTRICA</span><svg class="vehicle-svg van-svg" viewBox="0 0 220 90" role="img" aria-label="Van elétrica">
+      <path d="M27 29q0-10 10-10h108q12 0 18 11l18 27v13H27z" fill="currentColor" opacity=".95"/>
+      <rect x="42" y="27" width="50" height="23" rx="4" fill="#ffffff" opacity=".7"/>
+      <rect x="98" y="27" width="45" height="23" rx="4" fill="#ffffff" opacity=".55"/>
+      <circle cx="61" cy="70" r="13" fill="#243746"/><circle cx="61" cy="70" r="6" fill="#d9e3e8"/>
+      <circle cx="163" cy="70" r="13" fill="#243746"/><circle cx="163" cy="70" r="6" fill="#d9e3e8"/>
+    </svg></div><span class="fleet-status inactive">Inativo</span><div class="vehicle-body"><small>VEI-006</small><h3>Renault Kangoo ZE</h3><p>⚡ Van Elétrica</p><div class="driver-chip"><span class="driver-avatar">LO</span><span><small>RESPONSÁVEL</small><b>Lúcia Oliveira</b></span></div><p>⌾ Fortaleza, CE</p><div class="battery"><span>Bateria <b>23%</b></span><i><em class="danger" style="width:23%"></em></i></div></div></article>
+</div>
+
+</section>
+</main>
+<div id="commandPanel" class="command-panel">
+  <strong>Comandos rápidos</strong>
+  <button onclick="location.href='rastreamento.html'">Rastrear entrega <span>02</span></button>
+  <button onclick="location.href='frota.html'">Abrir frota <span>03</span></button>
+  <button onclick="window.print()">Gerar relatório <span>PDF</span></button>
+</div>
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

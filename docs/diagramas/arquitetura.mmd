@@ -1,0 +1,21 @@
+```mermaid
+flowchart TB
+    Browser["Navegador / PWA"]
+    Front["Frontend MORVIA<br/>HTML + CSS + JS / React futuro"]
+    API["API Backend<br/>Node.js + NestJS"]
+    Auth["Autenticação / RBAC"]
+    DB[("PostgreSQL")]
+    Cache[("Redis")]
+    GPS["GPS / IoT"]
+    Maps["API de Mapas e Rotas"]
+    Notify["E-mail / SMS / Push"]
+
+    Browser --> Front
+    Front -->|HTTPS REST| API
+    API --> Auth
+    API --> DB
+    API --> Cache
+    GPS -->|MQTT / HTTPS| API
+    API --> Maps
+    API --> Notify
+    API -->|WebSocket| Front

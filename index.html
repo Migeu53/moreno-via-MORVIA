@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MORVIA — plataforma de logística inteligente e sustentável.">
+  <title>MORVIA — Entrar</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-showcase">
+      <div class="brand brand-light">
+        <img src="assets/logo.svg" alt="MORVIA">
+        <div><strong>MORVIA</strong><small>smart logistics</small></div>
+      </div>
+      <div class="showcase-copy">
+        <span class="eyebrow">LOGÍSTICA • DADOS • IMPACTO</span>
+        <h1>Movimente o<br><em>futuro.</em></h1>
+        <p>Uma central de operações feita para enxergar entregas, frota e impacto ambiental em um só lugar.</p>
+      </div>
+      <div class="orbit orbit-a"></div>
+      <div class="orbit orbit-b"></div>
+      <div class="login-road">
+        <span>01</span><i></i><span>02</span><i></i><span>03</span>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="mobile-brand brand">
+        <img src="assets/logo.svg" alt="MORVIA">
+        <div><strong>MORVIA</strong><small>smart logistics</small></div>
+      </div>
+      <div class="login-heading">
+        <span class="eyebrow">ÁREA RESTRITA</span>
+        <h2>Bem-vindo<br>de volta.</h2>
+        <p>Entre no centro de comando da MORVIA.</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <label>
+          E-mail
+          <input id="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
+        </label>
+        <label>
+          Senha
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="icon-button" id="togglePassword" aria-label="Mostrar senha">◉</button>
+          </div>
+        </label>
+        <div class="form-row">
+          <label class="check"><input type="checkbox" id="remember"> <span>Lembrar acesso</span></label>
+          <a href="#" onclick="alert('No protótipo, a recuperação de senha é demonstrativa.'); return false;">Esqueci a senha</a>
+        </div>
+        <button class="action action-primary action-sweep" type="submit">
+          <span>Acessar plataforma</span><b>↗</b>
+        </button>
+        <p class="login-hint">Protótipo acadêmico • qualquer e-mail válido + senha com 4 caracteres</p>
+      </form>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

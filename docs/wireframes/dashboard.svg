@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#f5f7f8"/>
+  <text x="60" y="65" font-family="Arial" font-size="28" font-weight="700" fill="#1d2b35">Dashboard — Visão Geral</text>
+  <text x="60" y="95" font-family="Arial" font-size="14" fill="#75838c">Wireframe de baixa fidelidade — MORVIA</text>
+  
+  <rect x="60" y="135" width="1080" height="58" rx="12" fill="#ffffff" stroke="#d7e0e4"/>
+  <text x="90" y="171" font-family="Arial" font-size="16" font-weight="700" fill="#1d2b35">MORVIA</text>
+  <text x="250" y="171" font-family="Arial" font-size="13" fill="#75838c">Visão Geral</text>
+  <text x="380" y="171" font-family="Arial" font-size="13" fill="#75838c">Rastreamento</text>
+  <text x="520" y="171" font-family="Arial" font-size="13" fill="#75838c">Frota</text>
+  <text x="640" y="171" font-family="Arial" font-size="13" fill="#75838c">Impacto</text>
+  <rect x="60" y="220" width="340" height="150" rx="16" fill="#ffffff" stroke="#d7e0e4"/>
+  <rect x="420" y="220" width="340" height="150" rx="16" fill="#ffffff" stroke="#d7e0e4"/>
+  <rect x="780" y="220" width="360" height="150" rx="16" fill="#eaf6f2" stroke="#c5e4dc"/>
+  <text x="85" y="255" font-family="Arial" font-size="12" fill="#75838c">ENTREGAS HOJE</text>
+  <text x="85" y="305" font-family="Arial" font-size="34" font-weight="700" fill="#1d2b35">847</text>
+  <text x="445" y="255" font-family="Arial" font-size="12" fill="#75838c">FROTA ATIVA</text>
+  <text x="445" y="305" font-family="Arial" font-size="34" font-weight="700" fill="#1d2b35">142</text>
+  <text x="805" y="255" font-family="Arial" font-size="12" fill="#16776a">CO₂ ECONOMIZADO</text>
+  <text x="805" y="305" font-family="Arial" font-size="34" font-weight="700" fill="#16776a">2,4 t</text>
+  <rect x="60" y="400" width="700" height="270" rx="16" fill="#ffffff" stroke="#d7e0e4"/>
+  <text x="85" y="435" font-family="Arial" font-size="13" font-weight="700" fill="#1d2b35">EVOLUÇÃO DE EMISSÕES</text>
+  <path d="M100 610 L200 570 L300 585 L400 520 L500 540 L600 480 L700 455" fill="none" stroke="#16776a" stroke-width="4"/>
+  <rect x="780" y="400" width="360" height="270" rx="16" fill="#ffffff" stroke="#d7e0e4"/>
+  <text x="805" y="435" font-family="Arial" font-size="13" font-weight="700" fill="#1d2b35">MODAIS</text>
+  <circle cx="960" cy="530" r="70" fill="none" stroke="#dce6e8" stroke-width="28"/>
+  <path d="M960 460 A70 70 0 0 1 1022 563" fill="none" stroke="#16776a" stroke-width="28"/>
+
+</svg>

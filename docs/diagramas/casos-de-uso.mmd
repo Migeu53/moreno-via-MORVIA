@@ -1,0 +1,36 @@
+```mermaid
+flowchart LR
+    U([Operador])
+    G([Gestor de Frota])
+    A([Administrador])
+    GPS([Dispositivo GPS/IoT])
+
+    subgraph MORVIA["MORVIA — Plataforma de Logística Verde"]
+      UC1((Autenticar usuário))
+      UC2((Consultar dashboard))
+      UC3((Rastrear entrega))
+      UC4((Filtrar entregas))
+      UC5((Gerenciar frota))
+      UC6((Consultar impacto ambiental))
+      UC7((Receber alertas))
+      UC8((Gerenciar usuários))
+      UC9((Registrar telemetria))
+    end
+
+    U --> UC1
+    U --> UC2
+    U --> UC3
+    U --> UC4
+    U --> UC7
+
+    G --> UC1
+    G --> UC5
+    G --> UC3
+    G --> UC6
+
+    A --> UC1
+    A --> UC8
+    A --> UC2
+
+    GPS --> UC9
+    UC9 --> UC3
